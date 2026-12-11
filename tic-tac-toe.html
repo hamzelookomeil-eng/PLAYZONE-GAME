@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی دوز | PLAYZONE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tic-tac-toe.css">
+</head>
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            PLAYZONE
+        </div>
+    
+        <nav class="nav-links">
+            <a href="index.html">خانه</a>
+            <a href="index.html#games">بازی‌ها</a>
+            <a href="index.html#about">درباره ما</a>
+        </nav>
+    
+        <button id="menuBtn">☰</button>
+    
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar"> <div class="sidebar-header"><a href="index.html" class="logo">
+                PLAY<span>ZONE</span> </a> <button class="close-btn" id="closeBtn">
+                &times;
+            </button> </div><div class="sidebar-content">
+            <p class="sidebar-title">منوی اصلی</p><a href="index.html" class="sidebar-link">
+                <span>⌂</span>
+                صفحه اصلی</a><a href="#games" class="sidebar-link">
+                <span>🎮</span>
+                بازی‌ها </a> <a href="#about" class="sidebar-link">
+                <span>✦</span>
+                درباره ما </a><p class="sidebar-title">بازی‌های محبوب</p>
+             <a href="guess-number.html" class="sidebar-link">
+                <span>🔢</span>
+                حدس عدد </a> <a href="rps.html" class="sidebar-link">
+                <span>✊</span>
+                سنگ کاغذ قیچی </a><a href="tic-tac-toe.html" class="sidebar-link">
+                <span>⭕</span>
+                بازی دوز </a> <a href="color-hunt.html" class="sidebar-link">
+                <span>🎨</span>
+                شکار رنگ  </a> <a href="hack.html" class="sidebar-link">
+                <span>🔐</span>
+                HACK THE SYSTEM</a></div> <div class="sidebar-footer">
+            <p>PLAYZONE</p>
+            <span>ENTER THE GAME WORLD</span> </div></aside>
+
+    <main class="game-container">
+
+        <h1>بازی دوز</h1>
+        <p>سه علامت پشت سر هم قرار بده و برنده شو!</p>
+
+        <div class="players">
+            <div class="player">
+                <span>بازیکن X</span>
+                <strong id="scoreX">0</strong>
+            </div>
+
+            <div class="player">
+                <span>بازیکن O</span>
+                <strong id="scoreO">0</strong>
+            </div>
+        </div>
+
+        <h3 id="turn">نوبت بازیکن X</h3>
+
+        <div class="board" id="board">
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+        </div>
+
+        <h3 id="gameMessage">بازی را شروع کنید!</h3>
+
+        <button id="restartBtn">شروع مجدد</button>
+
+    </main>
+
+    <script src="tic-tac-toe.js"></script>
+
+</body>
+</html>

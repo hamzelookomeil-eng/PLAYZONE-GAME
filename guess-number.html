@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حدس عدد | PLAYZONE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* GAME */
+
+        .guess-page {
+            width: 90%;
+            max-width: 750px;
+            margin: 70px auto 100px;
+        }
+
+        .guess-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .guess-heading span {
+            color: #a78bfa;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .guess-heading h1 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .guess-heading p {
+            color: #a1a1b5;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .guess-box {
+            padding: 35px;
+            text-align: center;
+            background: #151520;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+        }
+
+        .question-mark {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(139,92,246,0.13);
+            border: 2px solid #8b5cf6;
+            border-radius: 25px;
+
+            color: #a78bfa;
+            font-size: 45px;
+            font-weight: 900;
+        }
+
+        .guess-input {
+            width: 100%;
+            max-width: 320px;
+            padding: 15px;
+
+            background: #0b0b12;
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+
+            outline: none;
+            font-family: inherit;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .guess-input:focus {
+            border-color: #8b5cf6;
+        }
+
+        .guess-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .guess-button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .submit-guess {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .submit-guess:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+        }
+
+        .restart-guess {
+            background: #252536;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .restart-guess:hover {
+            border-color: #8b5cf6;
+        }
+
+        .guess-message {
+            min-height: 35px;
+            margin-top: 25px;
+            color: #a78bfa;
+            font-size: 14px;
+        }
+
+        .guess-attempts {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1c1c2a;
+            border-radius: 12px;
+            color: #a1a1b5;
+            font-size: 13px;
+        }
+
+        .guess-attempts strong {
+            color: #a78bfa;
+            font-size: 20px;
+            margin-right: 5px;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #a78bfa;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .guess-page {
+                margin-top: 40px;
+            }
+
+            .guess-box {
+                padding: 25px 15px;
+            }
+
+            .guess-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                PLAY<span>ZONE</span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html">خانه</a>
+                <a href="index.html#games" class="active">بازی‌ها</a>
+                <a href="index.html#about">درباره ما</a>
+            </nav>
+
+            <button class="menu-btn" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <a href="index.html" class="logo">
+                PLAY<span>ZONE</span>
+            </a>
+
+            <button class="close-btn" id="closeBtn">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-title">منوی اصلی</p>
+
+            <a href="index.html" class="sidebar-link">
+                <span>⌂</span>
+                صفحه اصلی
+            </a>
+
+            <a href="index.html#games" class="sidebar-link">
+                <span>🎮</span>
+                بازی‌ها
+            </a>
+
+            <a href="index.html#about" class="sidebar-link">
+                <span>✦</span>
+                درباره ما
+            </a>
+
+            <p class="sidebar-title">بازی‌ها</p>
+
+            <a href="guess-number.html" class="sidebar-link">
+                <span>🔢</span>
+                حدس عدد
+            </a>
+
+            <a href="rps.html" class="sidebar-link">
+                <span>✊</span>
+                سنگ کاغذ قیچی
+            </a>
+
+            <a href="tic-tac-toe.html" class="sidebar-link">
+                <span>⭕</span>
+                بازی دوز
+            </a>
+
+            <a href="color-hunt.html" class="sidebar-link">
+                <span>🎨</span>
+                شکار رنگ
+            </a>
+
+            <a href="hack.html" class="sidebar-link">
+                <span>🔐</span>
+                HACK THE SYSTEM
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <p>PLAYZONE</p>
+            <span>ENTER THE GAME WORLD</span>
+        </div>
+
+    </aside>
+
+
+    <!-- GUESS NUMBER GAME -->
+
+    <main class="guess-page">
+
+        <div class="guess-heading">
+
+            <span>GAME 01</span>
+
+            <h1>حدس عدد</h1>
+
+            <p>
+                یک عدد مخفی بین ۱ تا ۱۰۰ انتخاب شده.
+                می‌تونی پیداش کنی؟
+            </p>
+
+        </div>
+
+        <section class="guess-box">
+
+            <div class="question-mark" id="numberDisplay">
+                ?
+            </div>
+
+            <input
+                type="number"
+                id="guessInput"
+                class="guess-input"
+                placeholder="عدد خود را وارد کن"
+                min="1"
+                max="100"
+            >
+
+            <div class="guess-actions">
+
+                <button class="guess-button submit-guess" id="guessBtn">
+                    ثبت حدس
+                </button>
+
+                <button class="guess-button restart-guess" id="resetBtn">
+                    شروع مجدد
+                </button>
+
+            </div>
+
+            <p class="guess-message" id="message">
+                منتظر اولین حدس تو هستیم!
+            </p>
+
+            <div class="guess-attempts">
+                تعداد تلاش‌ها:
+                <strong id="attempts">0</strong>
+            </div>
+
+        </section>
+
+        <a href="index.html" class="back-home">
+            ← بازگشت به صفحه اصلی
+        </a>
+
+    </main>
+
+
+    <script src="script.js"></script>
+    <script src="guess-number.js"></script>
+
+</body>
+</html>

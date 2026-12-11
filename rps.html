@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سنگ کاغذ قیچی | PLAYZONE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .rps-page {
+            width: 90%;
+            max-width: 850px;
+            margin: 65px auto 100px;
+        }
+
+        .rps-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .rps-heading span {
+            color: #a78bfa;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .rps-heading h1 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .rps-heading p {
+            color: #a1a1b5;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .rps-box {
+            padding: 35px;
+            background: #151520;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+        }
+
+        .rps-players {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .rps-player {
+            padding: 25px 10px;
+            text-align: center;
+            background: #1c1c2a;
+            border-radius: 15px;
+        }
+
+        .rps-player p {
+            color: #a1a1b5;
+            font-size: 13px;
+        }
+
+        .rps-choice {
+            font-size: 55px;
+            margin: 20px 0;
+        }
+
+        .rps-player strong {
+            color: #a78bfa;
+            font-size: 14px;
+        }
+
+        .rps-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 30px 0;
+        }
+
+        .rps-instruction {
+            text-align: center;
+            color: #a1a1b5;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .rps-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .rps-option {
+            width: 100px;
+            height: 100px;
+            background: #252536;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            color: white;
+            font-size: 40px;
+            transition: 0.3s;
+        }
+
+        .rps-option:hover {
+            background: rgba(139,92,246,0.2);
+            border-color: #8b5cf6;
+            transform: translateY(-5px);
+        }
+
+        .rps-option:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .rps-result {
+            min-height: 35px;
+            margin-top: 25px;
+            text-align: center;
+            color: #a78bfa;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .rps-score {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .score-item {
+            padding: 18px 5px;
+            background: #1c1c2a;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .score-item p {
+            color: #a1a1b5;
+            font-size: 11px;
+        }
+
+        .score-item strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 24px;
+            color: #a78bfa;
+        }
+
+        .rps-reset {
+            display: block;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background: #252536;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .rps-reset:hover {
+            border-color: #8b5cf6;
+        }
+
+        .rps-back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #a78bfa;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .rps-page {
+                margin-top: 40px;}
+
+.rps-box {
+    padding: 20px 12px;
+}
+
+.rps-heading h1 {
+    font-size: 27px;
+}
+
+.rps-option {
+    width: 80px;
+    height: 80px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="header-container">
+
+<a href="index.html" class="logo">
+    PLAY<span>ZONE</span>
+</a>
+
+<nav class="desktop-nav">
+    <a href="index.html">خانه</a>
+    <a href="index.html#games" class="active">بازی‌ها</a>
+    <a href="index.html#about">درباره ما</a>
+</nav>
+
+<button class="menu-btn" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+</div>
+
+</header>
+
+
+<!-- SIDEBAR -->
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar-header">
+
+<a href="index.html" class="logo">
+    PLAY<span>ZONE</span>
+</a>
+
+<button class="close-btn" id="closeBtn">
+    &times;
+</button>
+
+</div>
+
+<div class="sidebar-content">
+
+<p class="sidebar-title">منوی اصلی</p>
+
+<a href="index.html" class="sidebar-link">
+    <span>⌂</span>
+    صفحه اصلی
+</a>
+
+<a href="index.html#games" class="sidebar-link">
+    <span>🎮</span>
+    بازی‌ها
+</a>
+
+<a href="index.html#about" class="sidebar-link">
+    <span>✦</span>
+    درباره ما
+</a>
+
+<p class="sidebar-title">بازی‌ها</p>
+
+<a href="guess-number.html" class="sidebar-link">
+    <span>🔢</span>
+    حدس عدد
+</a>
+
+<a href="rps.html" class="sidebar-link">
+    <span>✊</span>
+    سنگ کاغذ قیچی
+</a>
+
+<a href="tic-tac-toe.html" class="sidebar-link">
+    <span>⭕</span>
+    بازی دوز
+</a>
+
+<a href="color-hunt.html" class="sidebar-link">
+    <span>🎨</span>
+    شکار رنگ
+</a>
+
+<a href="hack.html" class="sidebar-link">
+    <span>🔐</span>
+    HACK THE SYSTEM
+</a>
+
+</div>
+
+<div class="sidebar-footer">
+<p>PLAYZONE</p>
+<span>ENTER THE GAME WORLD</span>
+</div>
+
+</aside>
+
+
+<!-- GAME -->
+
+<main class="rps-page">
+
+<div class="rps-heading">
+
+<span>GAME 02</span>
+
+<h1>سنگ، کاغذ، قیچی</h1>
+
+<p>
+    انتخابت رو انجام بده و کامپیوتر رو شکست بده!
+</p>
+
+</div>
+
+
+<section class="rps-box">
+
+<div class="rps-players">
+
+    <div class="rps-player">
+
+        <p>انتخاب تو</p>
+
+        <div class="rps-choice" id="userChoice">
+            ❔
+        </div>
+
+        <strong>PLAYER</strong>
+
+    </div>
+
+
+    <div class="rps-player">
+
+        <p>انتخاب کامپیوتر</p>
+
+        <div class="rps-choice" id="computerChoice">
+            ❔
+        </div>
+
+        <strong>COMPUTER</strong>
+
+    </div>
+
+</div>
+
+
+<div class="rps-divider"></div>
+
+<p class="rps-instruction">
+    یکی از گزینه‌های زیر رو انتخاب کن:
+</p>
+
+
+<div class="rps-options">
+
+    <button class="rps-option" data-choice="rock" title="سنگ">
+        ✊
+    </button>
+
+    <button class="rps-option" data-choice="paper" title="کاغذ">
+        ✋
+    </button>
+
+    <button class="rps-option" data-choice="scissors" title="قیچی">✌️
+    </button>
+
+</div>
+
+
+<div class="rps-result" id="result">
+    منتظر انتخاب تو هستیم!
+</div>
+
+
+<div class="rps-score">
+
+    <div class="score-item">
+        <p>برد تو</p>
+        <strong id="userScore">0</strong>
+    </div>
+
+    <div class="score-item">
+        <p>مساوی</p>
+        <strong id="drawScore">0</strong>
+    </div>
+
+    <div class="score-item">
+        <p>برد کامپیوتر</p>
+        <strong id="computerScore">0</strong>
+    </div>
+
+</div>
+
+
+<button class="rps-reset" id="resetRps">
+    شروع مجدد امتیازات
+</button>
+
+</section>
+
+
+<a href="index.html" class="rps-back">
+← بازگشت به صفحه اصلی
+</a>
+
+</main>
+
+
+<script src="rps.js"></script>
+
+</body>
+</html>

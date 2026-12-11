@@ -1,0 +1,895 @@
+/* =========================
+   1. ROOT & RESET
+========================= */
+
+:root {
+    --bg: #0b0b12;
+    --panel: #151520;
+    --panel-light: #1c1c2a;
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --white: #ffffff;
+    --gray: #a1a1b5;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--purple);
+    color: white;
+}
+
+
+/* =========================
+   2. HEADER
+========================= */
+
+.header {
+    width: 100%;
+    height: 80px;
+    background: rgba(11, 11, 18, 0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1250px;
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--purple-light);
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.desktop-nav a {
+    color: var(--gray);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color: var(--purple-light);
+}
+
+
+/* =========================
+   3. HAMBURGER BUTTON
+========================= */
+
+.menu-btn {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.menu-btn span {
+    width: 19px;
+    height: 2px;
+    background: white;
+    border-radius: 5px;
+}
+
+
+/* =========================
+   4. SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -320px;
+
+    width: 300px;
+    height: 100vh;
+
+    background: #11111b;
+    border-left: 1px solid var(--border);
+
+    z-index: 1002;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: right 0.4s ease;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    height: 80px;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.close-btn {
+    width: 35px;
+    height: 35px;
+
+    color: white;
+    font-size: 27px;
+
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: #ef4444;
+    transform: rotate(90deg);
+}
+
+.sidebar-content {
+    padding: 25px 18px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.sidebar-title {
+    color: #77778b;
+    font-size: 12px;
+    margin: 15px 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 15px;
+    margin-bottom: 6px;
+
+    border-radius: 10px;
+    color: #c5c5d3;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.sidebar-link span {
+    font-size: 17px;
+}
+
+.sidebar-link:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--purple-light);
+    transform: translateX(-5px);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.sidebar-footer p {
+    color: var(--purple-light);
+    font-weight: 900;
+    font-size: 17px;
+}
+
+.sidebar-footer span {
+    color: #77778b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   5. OVERLAY
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+
+    z-index: 1001;
+
+    opacity: 0;
+    visibility: hidden;transition: 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   6. HERO SECTION
+========================= */
+
+.hero {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 570px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-label {
+    display: inline-block;
+
+    color: var(--purple-light);
+    background: rgba(139, 92, 246, 0.12);
+
+    padding: 9px 16px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 1.5;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--purple-light);
+    display: block;
+    direction: ltr;
+    text-align: right;
+}
+
+.hero-content > p {
+    color: var(--gray);
+    line-height: 2.2;
+    font-size: 14px;
+    margin: 20px 0 30px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    min-height: 48px;
+    padding: 12px 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 5px 25px rgba(139, 92, 246, 0.25);
+}
+
+.btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--gray);
+}
+
+.btn-secondary:hover {
+    border-color: var(--purple);
+    color: white;
+}
+
+
+/* =========================
+   7. HERO DECORATION
+========================= */
+
+.hero-decoration {
+    width: 420px;
+    height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hero-circle {
+    width: 270px;
+    height: 270px;
+
+    border-radius: 50%;
+    border: 2px solid rgba(167, 139, 250, 0.5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.2),
+        rgba(11, 11, 18, 0.2)
+    );
+
+    box-shadow:
+        0 0 50px rgba(139, 92, 246, 0.15),
+        inset 0 0 50px rgba(139, 92, 246, 0.1);
+}
+
+.hero-circle span {
+    color: var(--gray);
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+.hero-circle strong {
+    color: var(--purple-light);
+    font-size: 55px;
+    letter-spacing: 5px;
+}
+
+.game-symbol {
+    position: absolute;
+    color: var(--purple-light);
+    font-size: 45px;
+    opacity: 0.8;
+}
+
+.symbol-one {
+    top: 30px;
+    right: 30px;
+}
+
+.symbol-two {
+    bottom: 40px;
+    left: 20px;
+}
+
+.symbol-three {
+    top: 50%;
+    right: -10px;
+    font-size: 35px;
+}
+
+
+/* =========================
+   8. GAMES SECTION
+========================= */
+
+.games-section {
+    width: 90%;
+    max-width: 1250px;
+
+    margin: 50px auto 110px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: var(--purple-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.games-count {
+    color: var(--purple-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* =========================
+   9. GAME CARDS
+========================= */
+
+.game-card {
+    min-height: 280px;
+    padding: 25px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: 0.35s;
+}
+
+.game-card::before {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    background: rgba(139, 92, 246, 0.08);
+    border-radius: 50%;
+
+    top: -80px;
+    left: -60px;
+
+    transition: 0.4s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(167, 139, 250, 0.5);
+    background: var(--panel-light);
+}
+
+.game-card:hover::before {
+    transform: scale(2);
+}
+
+.game-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    font-size: 25px;
+
+    margin-bottom: 22px;
+}
+
+.purple {
+    background: rgba(139, 92, 246, 0.18);
+}
+
+.blue {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+.pink {
+    background: rgba(236, 72, 153, 0.18);
+}
+
+.orange {
+    background: rgba(249, 115, 22, 0.18);
+}
+
+.green {
+    background: rgba(34, 197, 94, 0.18);
+}
+
+.game-number {
+    color: var(--purple-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.game-card h3 {
+    font-size: 19px;
+    margin: 9px 0;
+}
+
+.game-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 2.1;
+    min-height: 50px;
+}
+
+.game-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 18px;
+
+    color: var(--purple-light);
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.game-link:hover {
+    gap: 16px;
+    color: white;
+}
+
+.featured-card {
+    border-color: rgba(139, 92, 246, 0.35);
+}
+
+
+/* =========================
+   10. CHALLENGE SECTION
+========================= */
+
+.challenge-section {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 300px;
+
+    margin: 0 auto 100px;
+    padding: 45px;
+
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+
+    background:
+        radial-gradient(
+            circle at 10% 50%,
+            rgba(139, 92, 246, 0.2),
+            transparent 40%
+        ),
+        #151520;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    overflow: hidden;
+}
+
+.challenge-content > span {
+    color: var(--purple-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.challenge-content h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.challenge-content h2 strong {
+    color: var(--purple-light);
+}
+
+.challenge-content p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.challenge-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotate(-8deg);
+    opacity: 0.8;
+}
+
+.challenge-decoration span {
+    color: var(--gray);
+    letter-spacing: 7px;
+    font-size: 18px;
+}
+
+.challenge-decoration strong {
+    color: var(--purple-light);
+    font-size: 65px;
+    font-weight: 900;
+}
+
+
+/* =========================
+   11. ABOUT SECTION
+========================= */
+
+.about-section {
+    width: 90%;
+    max-width: 750px;
+
+    margin: 0 auto 110px;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 27px;
+    margin: 18px 0;
+}
+
+.about-section p {
+    color: var(--gray);
+    line-height: 2.3;
+    font-size: 13px;
+}
+
+
+/* =========================
+   12. FOOTER
+========================= */
+
+.footer {
+    min-height: 170px;
+    padding: 35px 20px;
+
+    border-top: 1px solid var(--border);
+    background: #090910;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.copyright {
+    color: #656577;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   13. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero-decoration {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .hero-circle strong {
+        font-size: 42px;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        height: 70px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 65px 0 30px;
+        min-height: auto;
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-content > p {
+        font-size: 12px;
+        margin: 15px auto 25px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-decoration {
+        width: 260px;
+        height: 260px;
+    }
+
+    .hero-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero-circle strong {
+        font-size: 38px;
+    }
+
+    .game-symbol {
+        font-size: 30px;
+    }
+
+    .games-section {
+        margin-top: 60px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        min-height: 260px;
+    }
+
+    .challenge-section {
+        padding: 30px 22px;
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .challenge-content h2 {
+        font-size: 24px;
+    }
+
+    .challenge-decoration {
+        align-self: center;
+    }
+
+    .challenge-decoration strong {
+        font-size: 50px;
+    }
+
+    .about-section h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .sidebar {
+        width: 280px;
+    }
+
+    .game-card {
+        padding: 20px;
+    }
+
+}

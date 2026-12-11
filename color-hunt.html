@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>شکار رنگ | PLAYZONE</title>
+
+    <style>
+
+/* تنظیمات کلی */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0e0d18;
+    color: white;
+    font-family: Tahoma, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    height: 75px;
+    background: #11101b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid #30264f;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #b98aff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b98aff;
+}
+
+#menuBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #171525, #252044);
+    z-index: 1002;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.sidebar-logo span {
+    color: #8d5cff;
+}
+
+#closeBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.sidebar-title {
+    color: #8f88a7;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.sidebar-link {
+    color: #ddd;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+    display: block;
+}
+
+.sidebar-link:hover {
+    background: #352451;
+    color: #bd8cff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 25px 0 10px;
+    text-align: center;
+    border-top: 1px solid #40365a;
+}
+
+.sidebar-footer h3 {
+    color: #c5a5ff;
+    margin-bottom: 10px;
+}
+
+.sidebar-footer p {
+    color: #9991b1;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* GAME */
+
+.color-game {
+    width: 90%;
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: #171525;
+    border: 1px solid #30264f;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(140, 70, 255, 0.12);
+}
+
+.color-game h1 {
+    color: #b98aff;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.color-game > p {
+    color: #aaa5bd;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* GAME INFO */
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    flex: 1;
+    max-width: 150px;
+    background: #211d35;
+    border: 1px solid #49346f;
+    border-radius: 12px;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-box span {
+    color: #aaa5bd;
+    font-size: 13px;
+}
+
+.info-box strong {
+    color: #bd8cff;
+    font-size: 25px;
+}
+
+/* TARGET COLOR */
+
+.color-game h3 {
+    color: #ddd;
+    margin: 20px 0;
+}
+
+#targetColor {
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    margin: 0 auto 30px;
+    background: #813cf0;
+    border: 3px solid #ffffff30;
+    box-shadow: 0 0 20px #813cf055;
+}
+
+/* COLOR BOARD */
+
+.color-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.color-option {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #ffffff20;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.06);
+    border-color: white;
+}
+
+/* MESSAGE */
+
+#message {
+    color: #c9a8ff;
+    margin: 25px 0;
+    min-height: 28px;
+}
+
+/* START BUTTON */
+
+#startBtn {
+    background: linear-gradient(135deg, #813cf0, #5721a8);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#startBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #813cf055;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .header {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .color-game {
+        margin: 30px auto;
+        padding: 25px 15px;
+    }
+
+    .color-game h1 {
+        font-size: 26px;
+    }
+
+    .game-info {
+        gap: 8px;
+    }
+
+    .info-box {
+        padding: 12px 5px;
+    }
+
+    .color-board {
+        gap: 8px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">PLAYZONE</div>
+
+        <nav class="nav-links">
+            <a href="index.html">خانه</a>
+            <a href="index.html#games">بازی‌ها</a>
+            <a href="index.html#about">درباره ما</a>
+        </nav>
+
+        <button id="menuBtn">☰</button>
+
+    </header>
+
+    <!-- OVERLAY -->
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="sidebar-logo">PLAY<span>ZONE</span></div>
+            <button id="closeBtn">✕</button>
+        </div>
+
+        <p class="sidebar-title">منوی اصلی</p>
+
+        <a href="index.html" class="sidebar-link">⌂ صفحه اصلی</a>
+        <a href="index.html#games" class="sidebar-link">🎮 بازی‌ها</a>
+        <a href="index.html#about" class="sidebar-link">✦ درباره ما</a>
+
+        <p class="sidebar-title">بازی‌های محبوب</p>
+
+        <a href="guess-number.html" class="sidebar-link">🔢 حدس عدد</a>
+        <a href="rps.html" class="sidebar-link">✊ سنگ کاغذ قیچی</a>
+        <a href="tic-tac-toe.html" class="sidebar-link">⭕ بازی دوز</a>
+        <a href="color-hunt.html" class="sidebar-link">🎨 شکار رنگ</a>
+        <a href="hack.html" class="sidebar-link">🔐 HACK THE SYSTEM</a>
+
+        <div class="sidebar-footer">
+            <h3>PLAYZONE</h3>
+            <p>ENTER THE GAME WORLD</p>
+        </div>
+
+    </aside>
+
+    <!-- GAME -->
+
+    <main class="color-game">
+
+        <h1>COLOR HUNT</h1>
+
+        <p>رنگ مورد نظر رو قبل از تمام شدن زمان پیدا کن!</p>
+
+        <div class="game-info">
+
+            <div class="info-box">
+                <span>امتیاز</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>زمان</span>
+                <strong id="timer">30</strong>
+            </div>
+
+            <div class="info-box">
+                <span>مرحله</span>
+                <strong id="level">1</strong>
+            </div>
+
+        </div>
+
+        <h3>رنگ هدف:</h3>
+
+        <div id="targetColor"></div>
+
+        <div class="color-board" id="colorBoard"></div>
+
+        <h3 id="message">برای شروع آماده‌ای؟</h3>
+
+        <button id="startBtn">شروع بازی</button>
+
+    </main>
+
+    <script src="color-hunt.js"></script>
+
+</body>
+</html>
